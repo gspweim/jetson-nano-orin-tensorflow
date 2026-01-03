@@ -17,6 +17,10 @@ RUN apt-get update && apt-get install -y \
     libblas-dev \
     gfortran \
     vim \
+    cups \
+    libcups2-dev \
+    python3-dev \
+    python3-tk \
     && rm -rf /var/lib/apt/lists/*
 
 RUN python3 -m pip install --upgrade pip
@@ -30,5 +34,7 @@ RUN pip3 install --extra-index-url https://developer.download.nvidia.com/compute
 RUN pip3 install "numpy<2.0"
 RUN pip3 install "pandas<2.0"
 RUN pip3 install "scikit-learn"
-WORKDIR /data/code
+RUN pip3 install "pycups"
+RUN pip3 install "reportlab"
+WORKDIR /data/horse_code
 CMD ["python3", "-c", "import tensorflow as tf; print('Version:', tf.__version__); print('GPUs:', tf.config.list_physical_devices('GPU'))"]
